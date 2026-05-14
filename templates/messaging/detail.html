@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Mensaje — Mi Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0"><i class="bi bi-envelope-open me-2"></i>{{ message.subject }}</h5>
+        </div>
+        <div class="card-body p-4">
+          <div class="mb-3 text-muted small">
+            <span><i class="bi bi-person me-1"></i>De: <strong>{{ message.sender.username }}</strong></span>
+            &nbsp;&bull;&nbsp;
+            <span><i class="bi bi-person-check me-1"></i>Para: <strong>{{ message.recipient.username }}</strong></span>
+            &nbsp;&bull;&nbsp;
+            <span><i class="bi bi-clock me-1"></i>{{ message.created_at|date:"d/m/Y H:i" }}</span>
+          </div>
+          <hr>
+          <p style="white-space: pre-wrap;">{{ message.body }}</p>
+          <hr>
+          <div class="d-flex gap-2">
+            <a href="{% url 'messaging:inbox' %}" class="btn btn-outline-dark btn-sm">
+              <i class="bi bi-arrow-left me-1"></i>Volver
+            </a>
+            {% if message.recipient == request.user %}
+            <a href="{% url 'messaging:send_to' message.sender.username %}" class="btn btn-dark btn-sm">
+              <i class="bi bi-reply me-1"></i>Responder
+            </a>
+            {% endif %}
+            <a href="{% url 'messaging:delete' message.pk %}" class="btn btn-outline-danger btn-sm ms-auto">
+              <i class="bi bi-trash me-1"></i>Eliminar
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.title }} — Mi Blog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      {% if page.image %}
+      <img src="{{ page.image.url }}" class="img-fluid rounded mb-4 w-100" style="max-height:400px;object-fit:cover" alt="{{ page.title }}">
+      {% endif %}
+      <h1 class="fw-bold">{{ page.title }}</h1>
+      <h5 class="text-muted fw-normal mb-3">{{ page.subtitle }}</h5>
+      <div class="d-flex align-items-center gap-3 mb-4 text-muted small">
+        <span><i class="bi bi-person me-1"></i>{{ page.author.username }}</span>
+        <span><i class="bi bi-calendar me-1"></i>{{ page.created_at|date:"d \d\e F \d\e Y" }}</span>
+        {% if page.updated_at != page.created_at %}
+        <span><i class="bi bi-pencil me-1"></i>Actualizado {{ page.updated_at|date:"d/m/Y" }}</span>
+        {% endif %}
+      </div>
+      <hr>
+      <div class="page-content">
+        {{ page.content|safe }}
+      </div>
+      <hr class="mt-5">
+      <div class="d-flex gap-2">
+        <a href="{% url 'pages:list' %}" class="btn btn-outline-dark">
+          <i class="bi bi-arrow-left me-1"></i>Volver
+        </a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'messaging:send' %}" class="btn btn-outline-primary">
+          <i class="bi bi-envelope me-1"></i>Contactar autor
+        </a>
+        {% endif %}
+        {% if user.is_authenticated and user == page.author or user.is_superuser %}
+        <a href="{% url 'pages:update' page.pk %}" class="btn btn-warning ms-auto">
+          <i class="bi bi-pencil me-1"></i>Editar
+        </a>
+        <a href="{% url 'pages:delete' page.pk %}" class="btn btn-danger">
+          <i class="bi bi-trash me-1"></i>Eliminar
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

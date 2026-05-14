@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Inicio — Mi Blog{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-3">Bienvenido/a a Mi Blog</h1>
+    <p class="lead mb-4">Un espacio para compartir ideas, reflexiones y artículos.</p>
+    <a href="{% url 'pages:list' %}" class="btn btn-light btn-lg me-2">
+      <i class="bi bi-file-text me-2"></i>Ver artículos
+    </a>
+    <a href="{% url 'about' %}" class="btn btn-outline-light btn-lg">
+      <i class="bi bi-person me-2"></i>Acerca de mí
+    </a>
+  </div>
+</section>
+
+<!-- Últimos artículos -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Últimos artículos</h2>
+    {% if latest_pages %}
+    <div class="row g-4">
+      {% for page in latest_pages %}
+      <div class="col-md-4">
+        <div class="card h-100">
+          {% if page.image %}
+          <img src="{{ page.image.url }}" class="card-img-top" alt="{{ page.title }}">
+          {% else %}
+          <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height:200px">
+            <i class="bi bi-image text-white" style="font-size:3rem"></i>
+          </div>
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ page.title }}</h5>
+            <p class="card-text text-muted small">{{ page.subtitle }}</p>
+            <p class="card-text text-muted small mt-auto">
+              <i class="bi bi-calendar me-1"></i>{{ page.created_at|date:"d/m/Y" }}
+              &bull; <i class="bi bi-person me-1"></i>{{ page.author.username }}
+            </p>
+            <a href="{% url 'pages:detail' page.pk %}" class="btn btn-dark btn-sm mt-2">Leer más</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'pages:list' %}" class="btn btn-outline-dark">Ver todos los artículos</a>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+      <i class="bi bi-info-circle me-2"></i>No hay artículos aún. ¡Sé el primero en publicar!
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
